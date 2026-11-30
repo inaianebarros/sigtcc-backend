@@ -39,7 +39,7 @@ addopts = "-m 'not chaos'"
 # cobertura vira teste novo, nunca exclusão da medida.
 [tool.coverage.run]
 branch = true
-source = ["apps/accounts", "apps/advising", "apps/meetings"]
+source = ["apps"]
 
 [tool.coverage.report]
 fail_under = 80

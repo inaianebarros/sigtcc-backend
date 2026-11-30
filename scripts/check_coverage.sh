@@ -9,7 +9,9 @@ MINIMUM=80
 uv run pytest --cov -q
 
 status=0
-for app in accounts advising meetings; do
+for app_dir in apps/*/; do
+    [ -f "${app_dir}__init__.py" ] || continue
+    app=$(basename "${app_dir}")
     if uv run coverage report --include="apps/${app}/*" --fail-under="${MINIMUM}" >/dev/null; then
         echo "apps/${app}: cobertura de pelo menos ${MINIMUM}%"
     else
